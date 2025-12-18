@@ -1,0 +1,170 @@
+# Required Arduino Libraries for Paxibox Project
+
+## ESP32-S3 DevKit Module
+
+### Core Libraries (Included with ESP32 Board Package)
+- WiFi (ESP32)
+- HTTPClient (ESP32)
+
+### Required Third-Party Libraries
+1. **PubSubClient** by Nick O'Leary
+   - Version: 2.8.0 or later
+   - Install: Sketch → Include Library → Manage Libraries → Search "PubSubClient"
+   - Purpose: MQTT client for ESP32
+
+2. **ESP32Servo** by Kevin Harrington
+   - Version: Latest
+   - Install: Sketch → Include Library → Manage Libraries → Search "ESP32Servo"
+   - Purpose: Servo motor control
+
+3. **ArduinoJson** by Benoit Blanchon
+   - Version: 6.x (recommended: 6.21.3)
+   - Install: Sketch → Include Library → Manage Libraries → Search "ArduinoJson"
+   - Purpose: JSON parsing and generation for MQTT messages
+   - **Note:** Version 6.x is required (not version 5.x)
+
+---
+
+## ESP32-CAM Module
+
+### Core Libraries (Included with ESP32 Board Package)
+- WiFi (ESP32)
+- HTTPClient (ESP32)
+- esp_camera (ESP32 Camera)
+
+### Required Third-Party Libraries
+1. **PubSubClient** by Nick O'Leary
+   - Version: 2.8.0 or later
+   - Install: Sketch → Include Library → Manage Libraries → Search "PubSubClient"
+   - Purpose: MQTT client for ESP32
+
+2. **HX711** by Bogdan Necula
+   - Version: Latest
+   - Install: Sketch → Include Library → Manage Libraries → Search "HX711"
+   - Purpose: Loadcell amplifier interface
+
+3. **ArduinoJson** by Benoit Blanchon
+   - Version: 6.x (recommended: 6.21.3)
+   - Install: Sketch → Include Library → Manage Libraries → Search "ArduinoJson"
+   - Purpose: JSON parsing and generation for MQTT messages
+
+4. **Base64** (Optional - may be included with ESP32)
+   - If not included, search for "Base64" library
+   - Purpose: Image encoding for Firebase upload
+
+---
+
+## Installation Instructions
+
+### Method 1: Arduino Library Manager (Recommended)
+
+1. Open Arduino IDE
+2. Go to **Sketch → Include Library → Manage Libraries**
+3. Search for each library name
+4. Click **Install** for the correct version
+5. Wait for installation to complete
+
+### Method 2: Manual Installation
+
+1. Download library ZIP file from GitHub
+2. Go to **Sketch → Include Library → Add .ZIP Library**
+3. Select the downloaded ZIP file
+4. Restart Arduino IDE
+
+---
+
+## Library Versions Compatibility
+
+### Tested Versions (as of implementation date)
+
+- **PubSubClient**: 2.8.0
+- **ESP32Servo**: 2.0.0
+- **ArduinoJson**: 6.21.3
+- **HX711**: 0.7.4
+- **ESP32 Board Package**: 2.0.11
+
+### Version Notes
+
+- **ArduinoJson 6.x** is required. Version 5.x uses different API and will cause compilation errors.
+- **ESP32 Board Package 2.0.x** or later is recommended for best compatibility.
+- If using older ESP32 board packages, you may need to update for camera support.
+
+---
+
+## Library Dependencies
+
+### PubSubClient Dependencies
+- WiFi (ESP32 core library)
+- Client (ESP32 core library)
+
+### ESP32Servo Dependencies
+- ESP32 core libraries (included)
+
+### ArduinoJson Dependencies
+- None (standalone library)
+
+### HX711 Dependencies
+- None (standalone library)
+
+### esp_camera Dependencies
+- ESP32 core libraries (included with board package)
+
+---
+
+## Troubleshooting Library Issues
+
+### Problem: "No such file or directory" errors
+**Solution:** 
+- Verify library is installed correctly
+- Check library name spelling in #include statements
+- Restart Arduino IDE after installation
+
+### Problem: ArduinoJson compilation errors
+**Solution:**
+- Ensure you're using ArduinoJson 6.x (not 5.x)
+- Update include statement: `#include <ArduinoJson.h>` (not JsonDocument)
+- Check API usage matches version 6.x documentation
+
+### Problem: ESP32Servo not found
+**Solution:**
+- Ensure ESP32 board package is installed
+- Try alternative: "ServoESP32" library
+- Verify ESP32 board is selected in Tools menu
+
+### Problem: esp_camera.h not found
+**Solution:**
+- Update ESP32 board package to latest version
+- Verify ESP32 Camera board is selected (for ESP32-CAM)
+- Check board package includes camera support
+
+### Problem: PubSubClient connection issues
+**Solution:**
+- Verify MQTT broker is accessible
+- Check WiFi connection
+- Ensure MQTT broker allows connections from ESP32 IP
+- Check keepalive settings
+
+---
+
+## Additional Resources
+
+### Library Documentation
+- **PubSubClient**: https://github.com/knolleary/pubsubclient
+- **ESP32Servo**: https://github.com/madhephaestus/ESP32Servo
+- **ArduinoJson**: https://arduinojson.org/
+- **HX711**: https://github.com/bogde/HX711
+- **ESP32 Camera**: https://github.com/espressif/esp32-camera
+
+### ESP32 Board Package
+- **Installation Guide**: https://github.com/espressif/arduino-esp32
+- **Documentation**: https://docs.espressif.com/projects/arduino-esp32/en/latest/
+
+---
+
+## Notes
+
+- All libraries should be compatible with Arduino IDE 1.8.19 or later
+- Some libraries may require ESP32 board package 2.0.0 or later
+- Always check library documentation for latest compatibility information
+- If experiencing issues, try updating all libraries to latest versions
+

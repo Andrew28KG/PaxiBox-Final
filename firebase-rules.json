@@ -1,0 +1,45 @@
+{
+  "rules": {
+    "paxibox": {
+      "pin": { ".read": true, ".write": false },
+      "packages": {
+        ".read": true,
+        ".write": true,
+        ".indexOn": ["serialNumber"],
+        "$id": {
+          ".validate": "!newData.exists() || (newData.child('name').isString() && newData.child('serialNumber').isString())",
+          "images": {
+            "$imageId": {
+              ".read": true,
+              ".write": true,
+              ".validate": "newData.hasChildren(['data', 'timestamp']) && newData.child('data').isString()"
+            }
+          },
+          "updates": { ".read": false, ".write": "auth != null", ".validate": true },
+          "status": { ".read": true, ".write": true, ".validate": true },
+          "expiresAt": { ".read": true, ".write": true },
+          "deliveredAt": { ".read": true, ".write": true },
+          "completedAt": { ".read": true, ".write": true },
+          "userOpenedAt": { ".read": true, ".write": true },
+          "courierOpenedAt": { ".read": true, ".write": true },
+          "weight_g": { ".read": true, ".write": true },
+          "fullness_percent": { ".read": true, ".write": true }
+        }
+      },
+      "system": {
+        ".read": true,
+        ".write": true,
+        "userOpenRequest": { ".read": true, ".write": true },
+        "courierUnlockRequest": { ".read": true, ".write": true },
+        "currentPackage": { ".read": true, ".write": true },
+        "courierActive": { ".read": true, ".write": true },
+        "userActive": { ".read": true, ".write": true },
+        "lastUpdate": { ".read": true, ".write": true }
+      },
+      "settings": { ".read": true, ".write": false }
+    },
+    "scans": { ".read": true, ".write": true },
+    ".read": false,
+    ".write": false
+  }
+}
